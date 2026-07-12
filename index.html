@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obstacle avoiding robot by Vaishnav Balpande</title>
+<meta name="description" content="Drives until something is in the way, backs up, turns, and looks again before it moves on.">
+<link rel="canonical" href="https://nodenexus.github.io/ObstacleAvoidingRobot/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Obstacle avoiding robot by Vaishnav Balpande">
+<meta property="og:description" content="Drives until something is in the way, backs up, turns, and looks again before it moves on.">
+<meta property="og:url" content="https://nodenexus.github.io/ObstacleAvoidingRobot/">
+<meta property="og:image" content="https://nodenexus.github.io/ObstacleAvoidingRobot/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/ObstacleAvoidingRobot">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Obstacle avoiding robot</h1><p class="lead">Drives until something is in the way, backs up, turns, and looks again before it moves on.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/ObstacleAvoidingRobot">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">Click or tap the floor to put down a box, or a box to take it away.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Backs away from anything closer than 20 cm.</li><li>Keeps turning until it sees 35 cm of free space.</li><li>Turns left and right in turn, so a corner does not trap it.</li><li>Takes the middle of three distance readings, which hides stray echoes.</li><li>Stops when the distance sensor is not answering, instead of driving blind.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>HC-SR04 ultrasonic sensor</li><li>Two continuous-rotation servos with wheels</li><li>Chassis with a caster wheel</li><li>5 V supply that can drive both servos</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="1">Left servo</th><td class="pinname">signal</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D5</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Right servo</th><td class="pinname">signal</td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D6</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="2">HC-SR04</th><td class="pinname">TRIG</td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">D8</td></tr><tr><td class="pinname">ECHO</td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">D9</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>Power the servos from the 5 V supply, not from the Arduino's pin. Join the grounds.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>Servo 1.3.0</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>ObstacleAvoidingRobot.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>If a wheel creeps when the robot should stand still, change <code>STOP</code> by a degree or two.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>NEAR_CM</code><br><code>CLEAR_CM</code></td><td role="cell">20, 35</td><td role="cell">Distance that starts and ends avoiding.</td></tr><tr role="row"><td role="cell"><code>SPEED</code></td><td role="cell">60</td><td role="cell">Servo speed, 0 to 90.</td></tr><tr role="row"><td role="cell"><code>MAX_TURN_MS</code></td><td role="cell">3000</td><td role="cell">Gives up turning after this long and tries driving.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Ultrasound misses soft or slanted surfaces, thin chair legs, and anything below or above the sensor.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../RFID-Attendance/"><span>Next project</span><b>RFID attendance</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/obstacle.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
